@@ -17,6 +17,15 @@ const PORT = 3000;
 
 app.use(express.json());
 
+// CORS for Chrome extension
+app.use((req, res, next) => {
+  res.header('Access-Control-Allow-Origin', '*');
+  res.header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.header('Access-Control-Allow-Headers', 'Content-Type, Accept');
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
+
 // In-memory store initialized from seed data
 let liveBusinessesStore: Business[] = JSON.parse(JSON.stringify(ALL_BUSINESSES));
 let liveModels = {

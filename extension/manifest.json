@@ -11,7 +11,8 @@
   "host_permissions": [
     "https://www.google.com/*",
     "https://google.com/*",
-    "https://maps.google.com/*"
+    "https://maps.google.com/*",
+    "https://3000-*.daytonaproxy01.net/*"
   ],
   "action": {
     "default_popup": "popup/popup.html",

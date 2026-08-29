@@ -73,7 +73,7 @@
   }
 
   // ── API Configuration ──
-  const API_BASE = 'https://sqi-freebuff.netlify.app'; // Set to your deployed API base URL
+  const API_BASE = 'https://3000-3d45b634-2a1e-4694-9dfd-bc815d8f419c.daytonaproxy01.net'; // Freebuff proxy URL
 
   async function detectAndInject() {
     if (!SQI_CONFIG.enabled) return;
