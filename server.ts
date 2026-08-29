@@ -1,9 +1,15 @@
+import dotenv from 'dotenv';
+dotenv.config({ path: '.env.local' });
+dotenv.config();
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
 import { ALL_BUSINESSES, getBusinessBySlug, getBusinessesByIndustry, getRankedBusinesses, RESTAURANT_MODEL_V1, HOTEL_MODEL_V1, calculateSQIFromEvidence, lookupBusinessForExtension, getSupportedCities } from './src/data/index.js';
 import { Business, EvidenceItem } from './src/types.js';
+import { scrapeAllPlatforms } from './src/realtime/reviewScraper.js';
+import { analyzeBusiness } from './src/realtime/reviewAnalyzer.js';
+import { analysisCache, getCacheKey } from './src/realtime/cache.js';
 
 // Express 4 compatibility
 const app = express();
@@ -156,6 +162,102 @@ app.get('/api/extension/lookup', (req, res) => {
 app.get('/api/extension/cities', (req, res) => {
   const cities = getSupportedCities();
   res.json({ cities, total: cities.reduce((sum, c) => sum + c.total, 0) });
+});
+
+// ── Real-time SQI Analysis: scrape → AI analyze → score ──
+app.get('/api/realtime/analyze', async (req, res) => {
+  const { q, force } = req.query;
+  if (!q) {
+    return res.status(400).json({ error: 'Query parameter q (business name) is required' });
+  }
+
+  const query = String(q).trim();
+  const cacheKey = getCacheKey('realtime', query);
+  const forceRefresh = force === 'true';
+
+  // Check cache first (skip if force refresh)
+  if (!forceRefresh) {
+    const cached = analysisCache.get(cacheKey);
+    if (cached) {
+      return res.json(Object.assign({}, cached as any, { cached: true }));
+    }
+  }
+
+  const ai = getGemini();
+  if (!ai) {
+    return res.status(503).json({
+      error: 'Gemini API key not configured. Add GEMINI_API_KEY to your environment.',
+      hint: 'Get a free key at https://ai.google.dev',
+    });
+  }
+
+  try {
+    console.log(`[Realtime] Starting analysis for: ${query}`);
+    const startTime = Date.now();
+
+    // Step 1: Scrape reviews from Google + Yelp
+    const { businesses, totalReviews } = await scrapeAllPlatforms(query, 50);
+
+    // Merge reviews from all platforms
+    const allReviews = businesses.flatMap(b => b.reviews);
+    const platformRating = businesses[0]?.overallRating || null;
+    const reviewCount = businesses[0]?.reviewCount || totalReviews;
+    const businessName = businesses[0]?.name || query;
+
+    if (allReviews.length === 0) {
+      return res.json({
+        found: false,
+        query,
+        message: 'No reviews found. Try a more specific business name with city.',
+        suggestion: `Try: "${query} Mumbai" or "${query} Delhi"`,
+      });
+    }
+
+    // Step 2: AI analysis with Gemini
+    const result = await analyzeBusiness(
+      ai,
+      allReviews,
+      platformRating,
+      reviewCount,
+      businessName
+    );
+
+    const elapsed = Date.now() - startTime;
+    console.log(`[Realtime] Analysis complete for "${businessName}" in ${elapsed}ms (${allReviews.length} reviews)`);
+
+    // Step 3: Cache the result
+    const response = {
+      found: true,
+      cached: false,
+      analysisTimeMs: elapsed,
+      business: {
+        name: result.businessName,
+        platforms: businesses.map(b => b.platform),
+        platformRating: result.platformRating,
+        reviewCount,
+      },
+      sqi: {
+        score: result.overallScore,
+        grade: result.grade,
+        confidence: result.confidence,
+        recencyScore: result.recencyScore,
+      },
+      dimensions: result.dimensions,
+      sentiment: result.sentimentDistribution,
+      issues: result.issues.slice(0, 10),
+      summary: result.summary,
+    };
+
+    analysisCache.set(cacheKey, response);
+    res.json(response);
+  } catch (error: any) {
+    console.error('[Realtime] Analysis error:', error);
+    res.status(500).json({
+      error: 'Failed to analyze business',
+      details: error.message,
+      query,
+    });
+  }
 });
 
 // Compare up to 4 businesses

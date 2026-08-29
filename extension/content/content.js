@@ -408,6 +408,18 @@
         </div>
       </div>
 
+      <!-- Real-time Analysis -->
+      <div class="sqi-realtime-section">
+        <button class="sqi-realtime-btn" id="sqi-realtime-btn">
+          ⚡ Analyze Any Restaurant Live
+        </button>
+        <div id="sqi-realtime-loading" style="display:none;">
+          <div class="sqi-realtime-spinner"></div>
+          <span>Scraping reviews & running AI analysis...</span>
+        </div>
+        <div id="sqi-realtime-result" style="display:none;"></div>
+      </div>
+
       <!-- Footer -->
       <div class="sqi-footer">
         <a class="sqi-footer-link" href="${detailUrl}" target="_blank" rel="noopener">
@@ -417,7 +429,7 @@
       </div>
     `;
 
-    // Wire up close button
+    // Wire up close button + real-time button
     requestAnimationFrame(() => {
       const closeBtn = card.querySelector('#sqi-close');
       if (closeBtn) {
@@ -429,9 +441,129 @@
           overlayInserted = false;
         });
       }
+
+      // Real-time analysis button
+      const realtimeBtn = card.querySelector('#sqi-realtime-btn');
+      if (realtimeBtn) {
+        realtimeBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          runRealtimeAnalysis(match.name);
+        });
+      }
     });
 
     return card;
+  }
+
+  // ── Real-time Analysis ──
+
+  async function runRealtimeAnalysis(businessName) {
+    const loadingEl = document.getElementById('sqi-realtime-loading');
+    const resultEl = document.getElementById('sqi-realtime-result');
+    const btnEl = document.getElementById('sqi-realtime-btn');
+
+    if (!loadingEl || !resultEl || !btnEl) return;
+
+    // Show loading
+    btnEl.style.display = 'none';
+    loadingEl.style.display = 'flex';
+    resultEl.style.display = 'none';
+    resultEl.innerHTML = '';
+
+    try {
+      const url = `${API_BASE}/api/realtime/analyze?q=${encodeURIComponent(businessName)}`;
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: { 'Accept': 'application/json' },
+      });
+
+      const data = await response.json();
+      loadingEl.style.display = 'none';
+
+      if (!data.found) {
+        resultEl.innerHTML = `
+          <div class="sqi-realtime-error">
+            <div class="sqi-realtime-error-title">No analysis available</div>
+            <div class="sqi-realtime-error-text">${data.message || 'Try adding the city name, e.g. "' + businessName + ' Mumbai"'}</div>
+            ${data.suggestion ? '<div class="sqi-realtime-error-hint">' + escapeHtml(data.suggestion) + '</div>' : ''}
+          </div>
+        `;
+        resultEl.style.display = 'block';
+        return;
+      }
+
+      // Render real-time results
+      const sqi = data.sqi || {};
+      const dims = data.dimensions || [];
+      const sentiment = data.sentiment || {};
+      const issues = data.issues || [];
+
+      const scoreClass = sqi.score >= 85 ? 'score-high' : sqi.score >= 70 ? 'score-mid' : 'score-low';
+      const cachedLabel = data.cached ? ' <span class="sqi-cache-badge">Cached</span>' : '';
+
+      let dimsHTML = '';
+      if (dims.length > 0) {
+        dimsHTML = dims.map(d => {
+          const barClass = d.score >= 85 ? 'bar-high' : d.score >= 70 ? 'bar-mid' : 'bar-low';
+          return `
+            <div class="sqi-dim-row">
+              <span class="sqi-dim-name" title="${escapeHtml(d.summary || '')}">${escapeHtml(d.name)}</span>
+              <div class="sqi-dim-bar-track">
+                <div class="sqi-dim-bar-fill ${barClass}" style="width: ${d.score}%"></div>
+              </div>
+              <span class="sqi-dim-score">${d.score}</span>
+            </div>
+          `;
+        }).join('');
+        dimsHTML = `<div class="sqi-dimensions"><div class="sqi-dimensions-title">AI-Detected Dimensions</div>${dimsHTML}</div>`;
+      }
+
+      let issuesHTML = '';
+      if (issues.length > 0) {
+        issuesHTML = issues.slice(0, 5).map(i => `
+          <div class="sqi-issue-item">
+            <span class="sqi-issue-icon">⚠</span>
+            <span>${escapeHtml(typeof i === 'string' ? i : i.text || '')}</span>
+          </div>
+        `).join('');
+        issuesHTML = `<div class="sqi-issues"><div class="sqi-divergence-title" style="color:#E36A50;">Issues Detected</div>${issuesHTML}</div>`;
+      }
+
+      resultEl.innerHTML = `
+        <div class="sqi-realtime-header">
+          <span class="sqi-realtime-badge">⚡ Live AI Analysis</span>
+          ${cachedLabel}
+        </div>
+        <div class="sqi-realtime-score">
+          <span class="sqi-score-number ${scoreClass}">${sqi.score}</span>
+          <span class="sqi-score-label">/100 SQI</span>
+          <span class="sqi-score-grade">Grade ${sqi.grade}</span>
+          <span class="sqi-realtime-conf">Confidence: ${sqi.confidence}%</span>
+        </div>
+        <div class="sqi-realtime-meta">
+          <span>Platform: <strong>${data.business?.platformRating || 'N/A'} ★</strong></span>
+          <span>·</span>
+          <span>${data.business?.reviewCount || 0} reviews analyzed</span>
+          <span>·</span>
+          <span>${data.analysisTimeMs ? (data.analysisTimeMs / 1000).toFixed(1) + 's' : ''}</span>
+        </div>
+        ${dimsHTML}
+        ${issuesHTML}
+        ${data.summary ? '<div class="sqi-realtime-summary">' + escapeHtml(truncate(data.summary, 300)) + '</div>' : ''}
+      `;
+      resultEl.style.display = 'block';
+
+    } catch (error) {
+      loadingEl.style.display = 'none';
+      resultEl.innerHTML = `
+        <div class="sqi-realtime-error">
+          <div class="sqi-realtime-error-title">API Error</div>
+          <div class="sqi-realtime-error-text">Could not reach the SQI server. Make sure the backend is running.</div>
+        </div>
+      `;
+      resultEl.style.display = 'block';
+    }
   }
 
   // ── Helpers ──

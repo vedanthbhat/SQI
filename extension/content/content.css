@@ -485,3 +485,150 @@
   max-width: 520px;
   border: 1px solid #272A26;
 }
+
+/* ── Real-time Analysis Section ── */
+.sqi-realtime-section {
+  border-top: 1px solid #272A26;
+  padding: 12px 14px;
+}
+
+.sqi-realtime-btn {
+  width: 100%;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #1a2e1a 0%, #1F241F 100%);
+  border: 1px solid #59D98B;
+  border-radius: 6px;
+  color: #59D98B;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.sqi-realtime-btn:hover {
+  background: linear-gradient(135deg, #1F2E22 0%, #273527 100%);
+  border-color: #6FEBA0;
+  color: #6FEBA0;
+  transform: translateY(-1px);
+}
+
+.sqi-realtime-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #272A26;
+  border-top-color: #59D98B;
+  border-radius: 50%;
+  animation: sqi-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes sqi-spin {
+  to { transform: rotate(360deg); }
+}
+
+#sqi-realtime-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #A9AAA3;
+  font-size: 11px;
+  padding: 8px 0;
+}
+
+#sqi-realtime-result {
+  margin-top: 10px;
+  padding: 12px;
+  background: #121512;
+  border: 1px solid #272A26;
+  border-radius: 6px;
+}
+
+.sqi-realtime-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sqi-realtime-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: #59D98B;
+  background: rgba(89, 217, 139, 0.1);
+  border: 1px solid rgba(89, 217, 139, 0.3);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.sqi-cache-badge {
+  font-size: 9px;
+  color: #A9AAA3;
+  background: #272A26;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.sqi-realtime-score {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.sqi-realtime-conf {
+  font-size: 10px;
+  color: #A9AAA3;
+  margin-left: auto;
+  font-family: monospace;
+}
+
+.sqi-realtime-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: #767873;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.sqi-realtime-summary {
+  font-size: 11px;
+  color: #A9AAA3;
+  line-height: 1.5;
+  padding: 8px;
+  background: #161916;
+  border-radius: 4px;
+  border: 1px solid #272A26;
+  margin-top: 8px;
+}
+
+.sqi-realtime-error {
+  padding: 10px;
+  text-align: center;
+}
+
+.sqi-realtime-error-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #E36A50;
+  margin-bottom: 4px;
+}
+
+.sqi-realtime-error-text {
+  font-size: 11px;
+  color: #A9AAA3;
+}
+
+.sqi-realtime-error-hint {
+  font-size: 10px;
+  color: #767873;
+  margin-top: 6px;
+  font-style: italic;
+}
