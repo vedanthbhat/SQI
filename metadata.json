@@ -1,0 +1,8 @@
+{
+  "name": "SQI — Service Quality Intelligence",
+  "description": "Evidence-based service-quality measurement and benchmarking platform for restaurants and hotels in Mumbai, India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

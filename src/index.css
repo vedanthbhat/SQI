@@ -1,0 +1,444 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #090B09;
+  --bg-surface: #121512;
+  --bg-surface-elevated: #161916;
+  --bg-surface-subtle: #1C201C;
+  --border-subtle: #272A26;
+  --border-medium: #3A3E39;
+  
+  --text-main: #F2EFE6;
+  --text-secondary: #A9AAA3;
+  --text-muted: #73756E;
+  
+  --sqi-accent: #59D98B;
+  --restaurant-accent: #D8893A;
+  --restaurant-accent-soft: #E9A45F;
+  --hotel-accent: #C8A96B;
+  --hotel-accent-soft: #D8BE89;
+  
+  --color-critical: #D94040;
+  --color-negative: #E36A50;
+  
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+}
+
+/* =========================================================
+   LIGHT MODE: Warm Editorial Beige Canvas + Red & Black Accents/Text
+   ========================================================= */
+[data-theme="light"], .theme-light, html.light {
+  --bg-canvas: #F5EFEB;
+  --bg-surface: #FCFAF6;
+  --bg-surface-elevated: #EDE5D5;
+  --bg-surface-subtle: #E6DDCB;
+  --border-subtle: #D8CEBC;
+  --border-medium: #C5B9A4;
+  
+  --text-main: #111111;
+  --text-secondary: #383531;
+  --text-muted: #66625A;
+  
+  --sqi-accent: #D92323;
+  --restaurant-accent: #C51E1E;
+  --restaurant-accent-soft: #DC2626;
+  --hotel-accent: #991B1B;
+  --hotel-accent-soft: #B91C1C;
+  
+  --color-critical: #B91C1C;
+  --color-negative: #DC2626;
+  
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+}
+
+/* ---------------------------------------------------------
+   Comprehensive Light Mode Overrides for Hardcoded Theme Classes
+   Guarantees NO dark boxes or black-on-black text!
+   --------------------------------------------------------- */
+.theme-light,
+[data-theme="light"] {
+  background-color: #F5EFEB !important;
+  color: #111111 !important;
+}
+
+/* All background mappings in Light Mode -> Warm Beige / Soft Ivory */
+.theme-light .bg-\[\#090B09\],
+[data-theme="light"] .bg-\[\#090B09\] {
+  background-color: #F5EFEB !important;
+}
+
+.theme-light .bg-\[\#090B09\]\/90,
+[data-theme="light"] .bg-\[\#090B09\]\/90,
+.theme-light .bg-\[\#090B09\]\/80,
+[data-theme="light"] .bg-\[\#090B09\]\/80 {
+  background-color: rgba(245, 239, 235, 0.96) !important;
+}
+
+.theme-light .bg-\[\#0C0F0C\],
+[data-theme="light"] .bg-\[\#0C0F0C\] {
+  background-color: #EDE5D5 !important;
+}
+
+.theme-light .bg-\[\#0D100D\],
+[data-theme="light"] .bg-\[\#0D100D\] {
+  background-color: #EAE1D0 !important;
+}
+
+.theme-light .bg-\[\#0E110E\],
+[data-theme="light"] .bg-\[\#0E110E\] {
+  background-color: #EAE1D0 !important;
+}
+
+.theme-light .bg-\[\#0A0D0A\],
+[data-theme="light"] .bg-\[\#0A0D0A\] {
+  background-color: #E8DFCE !important;
+}
+
+.theme-light .bg-\[\#121512\],
+[data-theme="light"] .bg-\[\#121512\] {
+  background-color: #FCFAF6 !important;
+}
+
+.theme-light .bg-\[\#161916\],
+[data-theme="light"] .bg-\[\#161916\] {
+  background-color: #EFE7D8 !important;
+}
+
+.theme-light .bg-\[\#181414\],
+[data-theme="light"] .bg-\[\#181414\] {
+  background-color: #F0E5D8 !important;
+}
+
+.theme-light .bg-\[\#181612\],
+[data-theme="light"] .bg-\[\#181612\] {
+  background-color: #EFE7D8 !important;
+}
+
+.theme-light .bg-\[\#181A18\],
+[data-theme="light"] .bg-\[\#181A18\] {
+  background-color: #EDE5D5 !important;
+}
+
+.theme-light .bg-\[\#1A1814\],
+[data-theme="light"] .bg-\[\#1A1814\] {
+  background-color: #EFE7D8 !important;
+}
+
+.theme-light .bg-\[\#1A1D1A\],
+[data-theme="light"] .bg-\[\#1A1D1A\] {
+  background-color: #EAE1D0 !important;
+}
+
+.theme-light .bg-\[\#1A1E1A\],
+[data-theme="light"] .bg-\[\#1A1E1A\] {
+  background-color: #E5DCCB !important;
+}
+
+.theme-light .bg-\[\#1A201A\],
+[data-theme="light"] .bg-\[\#1A201A\] {
+  background-color: #EAE1D0 !important;
+}
+
+.theme-light .bg-\[\#1C201C\],
+[data-theme="light"] .bg-\[\#1C201C\] {
+  background-color: #E2D8C5 !important;
+}
+
+.theme-light .bg-\[\#202420\],
+[data-theme="light"] .bg-\[\#202420\] {
+  background-color: #DDD2BD !important;
+}
+
+.theme-light .bg-\[\#272A26\],
+[data-theme="light"] .bg-\[\#272A26\] {
+  background-color: #D8CEBC !important;
+}
+
+.theme-light .bg-\[\#2C382C\],
+[data-theme="light"] .bg-\[\#2C382C\] {
+  background-color: #D8CEBC !important;
+}
+
+/* Borders in Light Mode */
+.theme-light .border-\[\#272A26\],
+[data-theme="light"] .border-\[\#272A26\] {
+  border-color: #D8CEBC !important;
+}
+
+.theme-light .border-\[\#272A26\]\/60,
+[data-theme="light"] .border-\[\#272A26\]\/60 {
+  border-color: #E2D9C8 !important;
+}
+
+.theme-light .border-\[\#3A3E39\],
+[data-theme="light"] .border-\[\#3A3E39\] {
+  border-color: #C5B9A4 !important;
+}
+
+.theme-light .border-\[\#2C382C\],
+[data-theme="light"] .border-\[\#2C382C\] {
+  border-color: #D8CEBC !important;
+}
+
+.theme-light .divide-\[\#272A26\] > :not([hidden]) ~ :not([hidden]),
+[data-theme="light"] .divide-\[\#272A26\] > :not([hidden]) ~ :not([hidden]),
+.theme-light .divide-\[\#272A26\]\/60 > :not([hidden]) ~ :not([hidden]),
+[data-theme="light"] .divide-\[\#272A26\]\/60 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #D8CEBC !important;
+}
+
+/* Default Body & Heading Text in Light Mode -> Crisp Black */
+.theme-light .text-\[\#F2EFE6\],
+[data-theme="light"] .text-\[\#F2EFE6\] {
+  color: #111111 !important;
+}
+
+.theme-light .text-\[\#F2EFE6\]\/90,
+[data-theme="light"] .text-\[\#F2EFE6\]\/90 {
+  color: #222222 !important;
+}
+
+.theme-light .text-\[\#A9AAA3\],
+[data-theme="light"] .text-\[\#A9AAA3\] {
+  color: #383531 !important;
+}
+
+.theme-light .text-\[\#A9AAA3\]\/70,
+[data-theme="light"] .text-\[\#A9AAA3\]\/70,
+.theme-light .text-\[\#A9AAA3\]\/80,
+[data-theme="light"] .text-\[\#A9AAA3\]\/80 {
+  color: #555048 !important;
+}
+
+.theme-light .text-\[\#73756E\],
+[data-theme="light"] .text-\[\#73756E\] {
+  color: #66625A !important;
+}
+
+/* Inputs, Textareas, Selects in Light Mode */
+.theme-light input,
+[data-theme="light"] input,
+.theme-light textarea,
+[data-theme="light"] textarea,
+.theme-light select,
+[data-theme="light"] select {
+  background-color: #FCFAF6 !important;
+  color: #111111 !important;
+  border-color: #D8CEBC !important;
+}
+
+.theme-light input::placeholder,
+[data-theme="light"] input::placeholder,
+.theme-light textarea::placeholder,
+[data-theme="light"] textarea::placeholder {
+  color: #7D776D !important;
+}
+
+/* ---------------------------------------------------------
+   CRITICAL: Anti-Black-on-Black Guarantee!
+   Any dark/black/red background element MUST have WHITE text!
+   --------------------------------------------------------- */
+.theme-light .bg-black,
+[data-theme="light"] .bg-black,
+.theme-light .bg-\[\#111111\],
+[data-theme="light"] .bg-\[\#111111\],
+.theme-light .bg-\[\#000000\],
+[data-theme="light"] .bg-\[\#000000\],
+.theme-light .bg-\[\#D92323\],
+[data-theme="light"] .bg-\[\#D92323\],
+.theme-light .bg-\[\#B91C1C\],
+[data-theme="light"] .bg-\[\#B91C1C\],
+.theme-light .bg-\[\#C51E1E\],
+[data-theme="light"] .bg-\[\#C51E1E\],
+.theme-light .bg-\[\#991B1B\],
+[data-theme="light"] .bg-\[\#991B1B\] {
+  color: #FFFFFF !important;
+}
+
+.theme-light .bg-black *,
+[data-theme="light"] .bg-black *,
+.theme-light .bg-\[\#111111\] *,
+[data-theme="light"] .bg-\[\#111111\] *,
+.theme-light .bg-\[\#000000\] *,
+[data-theme="light"] .bg-\[\#000000\] *,
+.theme-light .bg-\[\#D92323\] *,
+[data-theme="light"] .bg-\[\#D92323\] *,
+.theme-light .bg-\[\#B91C1C\] *,
+[data-theme="light"] .bg-\[\#B91C1C\] *,
+.theme-light .bg-\[\#C51E1E\] *,
+[data-theme="light"] .bg-\[\#C51E1E\] *,
+.theme-light .bg-\[\#991B1B\] *,
+[data-theme="light"] .bg-\[\#991B1B\] * {
+  color: #FFFFFF !important;
+}
+
+/* Primary CTA Buttons (like bg-[#59D98B]) in Light Mode */
+.theme-light .bg-\[\#59D98B\],
+[data-theme="light"] .bg-\[\#59D98B\] {
+  background-color: #D92323 !important;
+  color: #FFFFFF !important;
+}
+
+.theme-light .bg-\[\#59D98B\] *,
+[data-theme="light"] .bg-\[\#59D98B\] * {
+  color: #FFFFFF !important;
+}
+
+.theme-light .hover\:bg-\[\#4bc77b\]:hover,
+[data-theme="light"] .hover\:bg-\[\#4bc77b\]:hover {
+  background-color: #B91C1C !important;
+  color: #FFFFFF !important;
+}
+
+.theme-light .text-\[\#090B09\],
+[data-theme="light"] .text-\[\#090B09\] {
+  color: #FFFFFF !important;
+}
+
+/* Accent Color Mapping in Light Mode (Vivid Reds and Deep Crimson) */
+.theme-light .text-\[\#59D98B\],
+[data-theme="light"] .text-\[\#59D98B\] {
+  color: #D92323 !important;
+}
+
+.theme-light .bg-\[\#59D98B\]\/20,
+[data-theme="light"] .bg-\[\#59D98B\]\/20,
+.theme-light .bg-\[\#59D98B\]\/10,
+[data-theme="light"] .bg-\[\#59D98B\]\/10,
+.theme-light .bg-\[\#59D98B\]\/5,
+[data-theme="light"] .bg-\[\#59D98B\]\/5 {
+  background-color: rgba(217, 35, 35, 0.12) !important;
+}
+
+.theme-light .border-\[\#59D98B\]\/40,
+[data-theme="light"] .border-\[\#59D98B\]\/40,
+.theme-light .border-\[\#59D98B\]\/30,
+[data-theme="light"] .border-\[\#59D98B\]\/30 {
+  border-color: rgba(217, 35, 35, 0.4) !important;
+}
+
+.theme-light .hover\:border-\[\#59D98B\]\/60:hover,
+[data-theme="light"] .hover\:border-\[\#59D98B\]\/60:hover {
+  border-color: rgba(217, 35, 35, 0.6) !important;
+}
+
+.theme-light .text-\[\#E9A45F\],
+[data-theme="light"] .text-\[\#E9A45F\] {
+  color: #C51E1E !important;
+}
+
+.theme-light .text-\[\#D8893A\],
+[data-theme="light"] .text-\[\#D8893A\] {
+  color: #B91C1C !important;
+}
+
+.theme-light .text-\[\#D8BE89\],
+[data-theme="light"] .text-\[\#D8BE89\] {
+  color: #991B1B !important;
+}
+
+.theme-light .text-\[\#C8A96B\],
+[data-theme="light"] .text-\[\#C8A96B\] {
+  color: #7F1D1D !important;
+}
+
+.theme-light .bg-\[\#D8893A\]\/20,
+[data-theme="light"] .bg-\[\#D8893A\]\/20 {
+  background-color: rgba(197, 30, 30, 0.12) !important;
+}
+
+.theme-light .border-\[\#D8893A\]\/40,
+[data-theme="light"] .border-\[\#D8893A\]\/40 {
+  border-color: rgba(197, 30, 30, 0.35) !important;
+}
+
+.theme-light .hover\:border-\[\#D8893A\]\/60:hover,
+[data-theme="light"] .hover\:border-\[\#D8893A\]\/60:hover {
+  border-color: rgba(197, 30, 30, 0.6) !important;
+}
+
+.theme-light .bg-\[\#C8A96B\]\/20,
+[data-theme="light"] .bg-\[\#C8A96B\]\/20 {
+  background-color: rgba(153, 27, 27, 0.12) !important;
+}
+
+.theme-light .border-\[\#C8A96B\]\/40,
+[data-theme="light"] .border-\[\#C8A96B\]\/40 {
+  border-color: rgba(153, 27, 27, 0.35) !important;
+}
+
+.theme-light .hover\:border-\[\#C8A96B\]\/60:hover,
+[data-theme="light"] .hover\:border-\[\#C8A96B\]\/60:hover {
+  border-color: rgba(153, 27, 27, 0.6) !important;
+}
+
+/* Hover States in Light Mode */
+.theme-light .hover\:bg-\[\#161916\]:hover,
+[data-theme="light"] .hover\:bg-\[\#161916\]:hover {
+  background-color: #EFE7D8 !important;
+}
+
+.theme-light .hover\:bg-\[\#1A1E1A\]:hover,
+[data-theme="light"] .hover\:bg-\[\#1A1E1A\]:hover {
+  background-color: #E5DCCB !important;
+}
+
+.theme-light .hover\:bg-\[\#202420\]:hover,
+[data-theme="light"] .hover\:bg-\[\#202420\]:hover {
+  background-color: #DCD0BB !important;
+}
+
+.theme-light .hover\:bg-\[\#272A26\]:hover,
+[data-theme="light"] .hover\:bg-\[\#272A26\]:hover {
+  background-color: #D4C9B6 !important;
+}
+
+.theme-light .hover\:text-\[\#F2EFE6\]:hover,
+[data-theme="light"] .hover\:text-\[\#F2EFE6\]:hover,
+.theme-light .hover\:text-white:hover,
+[data-theme="light"] .hover\:text-white:hover {
+  color: #111111 !important;
+}
+
+.theme-light .group-hover\:text-\[\#E9A45F\]:hover,
+[data-theme="light"] .group:hover .group-hover\:text-\[\#E9A45F\] {
+  color: #C51E1E !important;
+}
+
+.theme-light .group-hover\:text-\[\#D8BE89\]:hover,
+[data-theme="light"] .group:hover .group-hover\:text-\[\#D8BE89\] {
+  color: #991B1B !important;
+}
+
+.theme-light .group-hover\:text-\[\#59D98B\]:hover,
+[data-theme="light"] .group:hover .group-hover\:text-\[\#59D98B\] {
+  color: #D92323 !important;
+}
+
+/* Fonts */
+.font-editorial-serif {
+  font-family: 'Newsreader', 'Instrument Serif', Georgia, serif;
+}
+
+.font-mono-data {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-medium);
+}
