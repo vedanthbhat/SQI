@@ -1,6 +1,5 @@
-import dotenv from 'dotenv';
-dotenv.config({ path: '.env.local' });
-dotenv.config();
+import { config as loadEnv } from 'dotenv';
+loadEnv({ path: '.env.local' });
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -335,7 +334,7 @@ Extract specific service-quality claims and output valid JSON ONLY with an array
 }`;
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.7-flash',
+      model: 'gemini-3.6-flash',
       contents: prompt,
       config: {
         responseMimeType: 'application/json',

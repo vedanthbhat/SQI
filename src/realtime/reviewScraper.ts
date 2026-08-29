@@ -1,7 +1,12 @@
 import { ApifyClient } from 'apify-client';
 
-const APIFY_TOKEN = process.env.APIFY_TOKEN;
-const client = APIFY_TOKEN ? new ApifyClient({ token: APIFY_TOKEN }) : null;
+let client: ApifyClient | null = null;
+function getClient(): ApifyClient | null {
+  const token = process.env.APIFY_TOKEN;
+  if (!token) return null;
+  if (!client) client = new ApifyClient({ token });
+  return client;
+}
 
 export interface ScrapedReview {
   text: string;
@@ -32,13 +37,14 @@ export async function scrapeGoogleReviews(
   query: string,
   maxReviews: number = 50
 ): Promise<ScrapedBusiness | null> {
-  if (!client) {
+  const apifyClient = getClient();
+  if (!apifyClient) {
     console.warn('[Scraper] No APIFY_TOKEN configured, skipping Google scrape');
     return null;
   }
 
   try {
-    const run = await client.actor('compass/crawler-google-places').call({
+    const run = await apifyClient.actor('compass/crawler-google-places').call({
       searchStringsArray: [query],
       maxCrawledPlacesPerSearch: 1,
       language: 'en',
@@ -46,7 +52,7 @@ export async function scrapeGoogleReviews(
       maxReviews: maxReviews,
     });
 
-    const { items } = await client.dataset(run.defaultDatasetId).listItems();
+    const { items } = await apifyClient.dataset(run.defaultDatasetId).listItems();
 
     if (!items || items.length === 0) {
       return null;
@@ -85,15 +91,16 @@ export async function scrapeYelpReviews(
   query: string,
   maxReviews: number = 50
 ): Promise<ScrapedBusiness | null> {
-  if (!client) return null;
+  const apifyClient2 = getClient();
+  if (!apifyClient2) return null;
 
   try {
-    const run = await client.actor('usamaelite/yelp-scraper').call({
+    const run = await apifyClient2.actor('usamaelite/yelp-scraper').call({
       searchTerms: [query],
       maxItems: 1,
     });
 
-    const { items } = await client.dataset(run.defaultDatasetId).listItems();
+    const { items } = await apifyClient2.dataset(run.defaultDatasetId).listItems();
 
     if (!items || items.length === 0) return null;
 

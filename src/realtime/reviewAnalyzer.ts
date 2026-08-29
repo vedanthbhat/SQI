@@ -42,7 +42,7 @@ export interface AnalysisResult {
   recencyScore: number; // how recent the data is
 }
 
-const GEMINI_MODEL = 'gemini-2.5-flash';
+const GEMINI_MODEL = 'gemini-3.6-flash';
 
 const REVIEW_ANALYSIS_PROMPT = `You are the SQI Evidence Extraction Engine for hospitality businesses.
 Analyze these customer reviews and extract service quality signals.
