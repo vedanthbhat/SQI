@@ -473,12 +473,20 @@
 
     try {
       const url = `${API_BASE}/api/realtime/analyze?q=${encodeURIComponent(businessName)}`;
-      const response = await fetch(url, {
-        method: 'GET',
-        headers: { 'Accept': 'application/json' },
-      });
 
-      const data = await response.json();
+      // Route through background service worker to bypass CORS
+      let data;
+      if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.sendMessage) {
+        data = await new Promise((resolve) => {
+          chrome.runtime.sendMessage({ type: 'SQI_REALTIME_REQUEST', url }, (response) => {
+            resolve(response || { error: 'No response from background' });
+          });
+        });
+      } else {
+        // Fallback for non-extension context
+        const response = await fetch(url, { method: 'GET', headers: { 'Accept': 'application/json' } });
+        data = await response.json();
+      }
       loadingEl.style.display = 'none';
 
       if (!data.found) {

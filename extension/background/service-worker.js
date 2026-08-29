@@ -50,5 +50,29 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     chrome.action.setBadgeBackgroundColor({ color, tabId: sender.tab.id });
   }
 
+  // ── Real-time API proxy (bypasses CORS) ──
+  if (message.type === 'SQI_REALTIME_REQUEST') {
+    const url = message.url;
+    if (!url) {
+      sendResponse({ error: 'No URL provided' });
+      return false;
+    }
+
+    console.log('[SQI Background] Proxying request:', url);
+
+    fetch(url)
+      .then(response => response.json())
+      .then(data => {
+        console.log('[SQI Background] Response received:', data?.found ? 'found' : 'not found');
+        sendResponse(data);
+      })
+      .catch(error => {
+        console.error('[SQI Background] Fetch error:', error.message);
+        sendResponse({ error: error.message });
+      });
+
+    return true; // Keep message channel open for async response
+  }
+
   return false;
 });
