@@ -1,0 +1,487 @@
+/* ============================================================
+   SQI Intelligence — Content Script Overlay Styles
+   Injected into Google Search & Maps pages.
+   Uses the SQI brand system: dark bg, green accents, mono-data.
+   ============================================================ */
+
+/* ── Reset within shadow-safe container ── */
+#sqi-overlay-root {
+  all: initial;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  position: relative;
+  z-index: 99999;
+  pointer-events: auto;
+}
+
+/* ── Main Overlay Card ── */
+.sqi-card {
+  background: #0C0F0C;
+  border: 1px solid #272A26;
+  border-radius: 8px;
+  padding: 0;
+  margin: 12px 0;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(89, 217, 139, 0.08);
+  max-width: 520px;
+  font-size: 13px;
+  color: #F2EFE6;
+  line-height: 1.5;
+}
+
+.sqi-card *,
+.sqi-card *::before,
+.sqi-card *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Header Strip ── */
+.sqi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #121512;
+  border-bottom: 1px solid #272A26;
+}
+
+.sqi-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sqi-logo-mark {
+  width: 22px;
+  height: 22px;
+  background: #59D98B;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 10px;
+  color: #090B09;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+
+.sqi-header-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #59D98B;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+.sqi-header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sqi-badge {
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+.sqi-badge-match {
+  background: rgba(89, 217, 139, 0.15);
+  color: #59D98B;
+  border: 1px solid rgba(89, 217, 139, 0.3);
+}
+
+.sqi-badge-emerging {
+  background: rgba(233, 164, 95, 0.15);
+  color: #E9A45F;
+  border: 1px solid rgba(233, 164, 95, 0.3);
+}
+
+.sqi-close-btn {
+  width: 20px;
+  height: 20px;
+  background: none;
+  border: 1px solid #272A26;
+  border-radius: 4px;
+  color: #A9AAA3;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+  transition: all 0.15s;
+}
+
+.sqi-close-btn:hover {
+  background: #1A1D1A;
+  color: #F2EFE6;
+  border-color: #3A3E39;
+}
+
+/* ── Score Hero ── */
+.sqi-score-hero {
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  border-bottom: 1px solid #272A26;
+}
+
+.sqi-score-big {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 72px;
+}
+
+.sqi-score-number {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+.sqi-score-number.score-high { color: #59D98B; }
+.sqi-score-number.score-mid { color: #E9A45F; }
+.sqi-score-number.score-low { color: #E36A50; }
+
+.sqi-score-label {
+  font-size: 9px;
+  color: #A9AAA3;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+.sqi-score-grade {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 6px;
+  background: #1A1D1A;
+  border: 1px solid #272A26;
+  border-radius: 3px;
+  color: #F2EFE6;
+  margin-top: 4px;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+.sqi-score-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.sqi-biz-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #F2EFE6;
+  margin-bottom: 2px;
+  line-height: 1.3;
+}
+
+.sqi-biz-meta {
+  font-size: 11px;
+  color: #A9AAA3;
+  margin-bottom: 8px;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+.sqi-platform-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #A9AAA3;
+  margin-right: 10px;
+}
+
+.sqi-platform-rating .star {
+  color: #D8893A;
+}
+
+.sqi-review-count {
+  font-size: 11px;
+  color: #767873;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+/* ── Divergence Callout ── */
+.sqi-divergence-callout {
+  padding: 10px 14px;
+  border-bottom: 1px solid #272A26;
+}
+
+.sqi-divergence-title {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #59D98B;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+.sqi-divergence-text {
+  font-size: 12px;
+  color: #A9AAA3;
+  line-height: 1.5;
+}
+
+.sqi-archetype-tag {
+  display: inline-block;
+  font-size: 9px;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 6px;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+.sqi-archetype-tag.archetype-outperformer {
+  background: rgba(89, 217, 139, 0.15);
+  color: #59D98B;
+  border: 1px solid rgba(89, 217, 139, 0.3);
+}
+
+.sqi-archetype-tag.archetype-divergence {
+  background: rgba(227, 106, 80, 0.15);
+  color: #E36A50;
+  border: 1px solid rgba(227, 106, 80, 0.3);
+}
+
+.sqi-archetype-tag.archetype-improving {
+  background: rgba(89, 217, 139, 0.1);
+  color: #59D98B;
+  border: 1px solid rgba(89, 217, 139, 0.2);
+}
+
+.sqi-archetype-tag.archetype-declining {
+  background: rgba(227, 106, 80, 0.1);
+  color: #E36A50;
+  border: 1px solid rgba(227, 106, 80, 0.2);
+}
+
+.sqi-archetype-tag.archetype-standard {
+  background: rgba(169, 170, 163, 0.1);
+  color: #A9AAA3;
+  border: 1px solid rgba(169, 170, 163, 0.2);
+}
+
+/* ── Dimension Bars ── */
+.sqi-dimensions {
+  padding: 10px 14px;
+  border-bottom: 1px solid #272A26;
+}
+
+.sqi-dimensions-title {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #A9AAA3;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+.sqi-dim-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.sqi-dim-name {
+  font-size: 10px;
+  color: #A9AAA3;
+  width: 110px;
+  flex-shrink: 0;
+  text-align: right;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sqi-dim-bar-track {
+  flex: 1;
+  height: 6px;
+  background: #1A1D1A;
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.sqi-dim-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+.sqi-dim-bar-fill.bar-high { background: #59D98B; }
+.sqi-dim-bar-fill.bar-mid { background: #E9A45F; }
+.sqi-dim-bar-fill.bar-low { background: #E36A50; }
+
+.sqi-dim-score {
+  font-size: 10px;
+  font-weight: 700;
+  color: #F2EFE6;
+  width: 24px;
+  text-align: right;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+/* ── Key Issues ── */
+.sqi-issues {
+  padding: 10px 14px;
+  border-bottom: 1px solid #272A26;
+}
+
+.sqi-issue-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 5px 0;
+  font-size: 11px;
+  color: #E36A50;
+  line-height: 1.4;
+}
+
+.sqi-issue-icon {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  background: rgba(227, 106, 80, 0.15);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  margin-top: 1px;
+}
+
+/* ── Confidence & Trend Row ── */
+.sqi-metrics-row {
+  padding: 10px 14px;
+  display: flex;
+  gap: 10px;
+  border-bottom: 1px solid #272A26;
+}
+
+.sqi-metric {
+  flex: 1;
+  padding: 6px 8px;
+  background: #161916;
+  border: 1px solid #272A26;
+  border-radius: 4px;
+}
+
+.sqi-metric-label {
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #A9AAA3;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+.sqi-metric-value {
+  font-size: 12px;
+  font-weight: 700;
+  color: #F2EFE6;
+  margin-top: 2px;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+.sqi-metric-value.trend-up { color: #59D98B; }
+.sqi-metric-value.trend-stable { color: #A9AAA3; }
+.sqi-metric-value.trend-down { color: #E36A50; }
+
+/* ── CTA Footer ── */
+.sqi-footer {
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0A0D0A;
+}
+
+.sqi-footer-link {
+  font-size: 10px;
+  color: #59D98B;
+  text-decoration: none;
+  font-weight: 600;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.15s;
+}
+
+.sqi-footer-link:hover {
+  color: #7AEAA5;
+}
+
+.sqi-footer-powered {
+  font-size: 8px;
+  color: #767873;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  letter-spacing: 0.5px;
+}
+
+/* ── Google Maps specific adjustments ── */
+.sqi-maps-mode .sqi-card {
+  max-width: 340px;
+}
+
+.sqi-maps-mode .sqi-score-hero {
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sqi-maps-mode .sqi-dim-name {
+  width: 80px;
+  font-size: 9px;
+}
+
+/* ── Animations ── */
+@keyframes sqi-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sqi-card {
+  animation: sqi-slide-in 0.25s ease-out;
+}
+
+/* ── Shimmer loading state ── */
+@keyframes sqi-shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: 200px 0; }
+}
+
+.sqi-loading {
+  background: linear-gradient(90deg, #121512 0%, #1A1D1A 50%, #121512 100%);
+  background-size: 200px 100%;
+  animation: sqi-shimmer 1.5s infinite;
+  border-radius: 4px;
+  height: 120px;
+  margin: 12px 0;
+  max-width: 520px;
+  border: 1px solid #272A26;
+}

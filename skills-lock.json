@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "skills": {
+    "product-launch-video": {
+      "source": "everyinc/product-launch-video",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "5c8c60d2a0ac32bb2eb40091bda0d289700976f94fb699740470965d89b58d7e"
+    },
+    "remotion-best-practices": {
+      "source": "remotion-dev/skills",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-best-practices/SKILL.md",
+      "computedHash": "2ce7c26fc2fa60ad4585ac62f60b9c8d92094f3f76f5f35881b0ea0d74a615ed"
+    }
+  }
+}

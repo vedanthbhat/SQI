@@ -2,7 +2,7 @@ import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
-import { ALL_BUSINESSES, getBusinessBySlug, getBusinessesByIndustry, getRankedBusinesses, RESTAURANT_MODEL_V1, HOTEL_MODEL_V1, calculateSQIFromEvidence } from './src/data/index.js';
+import { ALL_BUSINESSES, getBusinessBySlug, getBusinessesByIndustry, getRankedBusinesses, RESTAURANT_MODEL_V1, HOTEL_MODEL_V1, calculateSQIFromEvidence, lookupBusinessForExtension, getSupportedCities } from './src/data/index.js';
 import { Business, EvidenceItem } from './src/types.js';
 
 // Express 4 compatibility
@@ -104,6 +104,58 @@ app.get('/api/rankings/:industry', (req, res) => {
       return b.review_count - a.review_count;
     });
   res.json(ranked);
+});
+
+// ── Extension API: Fuzzy business lookup for Chrome extension ──
+app.get('/api/extension/lookup', (req, res) => {
+  const { q, city } = req.query;
+  if (!q) {
+    return res.status(400).json({ error: 'Query parameter q is required' });
+  }
+
+  const match = lookupBusinessForExtension(String(q));
+  if (!match) {
+    return res.json({ found: false, query: q });
+  }
+
+  // Return lightweight response optimized for extension overlay
+  res.json({
+    found: true,
+    business: {
+      name: match.name,
+      slug: match.slug,
+      industry: match.industry,
+      category: match.subcategory,
+      city: match.city,
+      neighborhood: match.neighborhood,
+      price: match.price_segment,
+      rating: match.rating_evidence,
+      reviews: match.review_count,
+      sqi: match.current_sqi,
+      grade: match.grade,
+      confidence: match.confidence,
+      coverage: match.coverage,
+      trend: match.trend,
+      volatility: match.volatility,
+      archetype: match.score_archetype || 'STANDARD',
+      summary: match.why_differ_summary || '',
+      bestFor: match.best_for,
+      dimensions: match.dimension_scores,
+      divergent: (match.divergent_dimensions || []).map(d => ({
+        name: d.name,
+        score: d.score,
+        delta: d.delta,
+      })),
+      issues: (match.issues || []).map(i => i.description),
+      appUrl: `/restaurants/${match.slug}`,
+    },
+  });
+});
+
+// Extension API: List supported cities
+app.get('/api/extension/cities', (req, res) => {
+  const cities = getSupportedCities();
+  res.json({ cities, total: cities.reduce((sum, c) => sum + c.total, 0) });
 });
 
 // Compare up to 4 businesses

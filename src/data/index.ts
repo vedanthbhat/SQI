@@ -3,14 +3,16 @@ import { SEED_RESTAURANTS } from './restaurants';
 import { SEED_HOTELS } from './hotels';
 import { RESTAURANT_MODEL_V1, HOTEL_MODEL_V1 } from './models';
 import { getBusinessPhotos } from './photography';
+import { ALL_MULTI_CITY_BUSINESSES, getSupportedCities } from './cities';
 
 export * from './restaurants';
 export * from './hotels';
 export * from './models';
 export * from './scoringEngine';
 export * from './photography';
+export * from './cities';
 
-export const ALL_BUSINESSES: Business[] = [...SEED_RESTAURANTS, ...SEED_HOTELS].map((b) => {
+export const ALL_BUSINESSES: Business[] = [...SEED_RESTAURANTS, ...SEED_HOTELS, ...ALL_MULTI_CITY_BUSINESSES].map((b) => {
   const photo = getBusinessPhotos(b.id, b.industry);
   return {
     ...b,
@@ -67,3 +69,48 @@ export function searchBusinesses(query: string, filterIndustry?: 'restaurant' | 
     );
   });
 }
+
+/**
+ * Extension API: Fuzzy lookup by business name for the Chrome extension.
+ * Uses token overlap scoring to handle Google display name variations.
+ */
+export function lookupBusinessForExtension(query: string): Business | null {
+  const q = query.toLowerCase().trim();
+  if (!q) return null;
+
+  // 1. Exact substring match (highest confidence)
+  const exactMatch = ALL_BUSINESSES.find((b) => b.name.toLowerCase().includes(q));
+  if (exactMatch) return exactMatch;
+
+  // 2. Token overlap scoring
+  const queryTokens = q.split(/\s+/).filter((t) => t.length > 2);
+  if (queryTokens.length === 0) return null;
+
+  let bestMatch: Business | null = null;
+  let bestScore = 0;
+
+  for (const biz of ALL_BUSINESSES) {
+    const bizName = biz.name.toLowerCase();
+    const bizTokens = bizName.split(/\s+/);
+
+    // Also check subcategory and neighborhood
+    const searchText = `${bizName} ${biz.subcategory} ${biz.neighborhood} ${biz.city}`.toLowerCase();
+
+    let matchedTokens = 0;
+    for (const token of queryTokens) {
+      if (searchText.includes(token)) {
+        matchedTokens++;
+      }
+    }
+
+    const score = (matchedTokens / queryTokens.length) * 100;
+    if (score > bestScore && score >= 60) {
+      bestScore = score;
+      bestMatch = biz;
+    }
+  }
+
+  return bestMatch;
+}
+
+export { getSupportedCities };

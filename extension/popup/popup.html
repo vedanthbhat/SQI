@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQI Intelligence</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-root">
+
+    <!-- Header -->
+    <div class="popup-header">
+      <div class="popup-logo-row">
+        <div class="popup-logo">SQI</div>
+        <div class="popup-title-group">
+          <h1 class="popup-title">SQI Intelligence</h1>
+          <p class="popup-subtitle">Service Quality Intelligence</p>
+        </div>
+      </div>
+      <div class="popup-version">v1.0.0</div>
+    </div>
+
+    <!-- Status Section -->
+    <div class="popup-section" id="status-section">
+      <div class="popup-section-label">Current Page Status</div>
+      <div class="popup-status-row" id="status-row">
+        <div class="popup-status-dot" id="status-dot"></div>
+        <span class="popup-status-text" id="status-text">Checking...</span>
+      </div>
+      <div class="popup-status-detail" id="status-detail"></div>
+    </div>
+
+    <!-- Toggle Section -->
+    <div class="popup-section">
+      <div class="popup-section-label">Settings</div>
+
+      <label class="popup-toggle-row">
+        <span class="popup-toggle-label">Show SQI overlay on Google</span>
+        <input type="checkbox" id="toggle-enabled" class="popup-toggle" checked />
+        <span class="popup-toggle-track"></span>
+      </label>
+
+      <label class="popup-toggle-row">
+        <span class="popup-toggle-label">Auto-detect businesses</span>
+        <input type="checkbox" id="toggle-auto" class="popup-toggle" checked />
+        <span class="popup-toggle-track"></span>
+      </label>
+    </div>
+
+    <!-- Manual Lookup -->
+    <div class="popup-section">
+      <div class="popup-section-label">Manual Lookup</div>
+      <div class="popup-lookup-row">
+        <input
+          type="text"
+          id="lookup-input"
+          class="popup-input"
+          placeholder="Search any restaurant or hotel..."
+        />
+        <button id="lookup-btn" class="popup-btn-primary">Analyze</button>
+      </div>
+      <div class="popup-lookup-result" id="lookup-result"></div>
+    </div>
+
+    <!-- Supported Cities -->
+    <div class="popup-section">
+      <div class="popup-section-label">Supported Cities</div>
+      <div class="popup-cities-grid" id="cities-grid">
+        <div class="popup-city-chip">
+          <span class="popup-city-name">Mumbai</span>
+          <span class="popup-city-count">25R · 20H</span>
+        </div>
+        <div class="popup-city-chip">
+          <span class="popup-city-name">Delhi</span>
+          <span class="popup-city-count">5R · 2H</span>
+        </div>
+        <div class="popup-city-chip">
+          <span class="popup-city-name">Bangalore</span>
+          <span class="popup-city-count">5R · 2H</span>
+        </div>
+        <div class="popup-city-chip">
+          <span class="popup-city-name">Goa</span>
+          <span class="popup-city-count">5R · 2H</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Current Match Info -->
+    <div class="popup-section" id="match-section" style="display: none;">
+      <div class="popup-section-label">Detected Business</div>
+      <div class="popup-match-card" id="match-card">
+        <div class="popup-match-name" id="match-name"></div>
+        <div class="popup-match-meta" id="match-meta"></div>
+        <div class="popup-match-scores">
+          <div class="popup-match-score-item">
+            <span class="popup-match-score-label">SQI</span>
+            <span class="popup-match-score-value" id="match-sqi"></span>
+          </div>
+          <div class="popup-match-score-item">
+            <span class="popup-match-score-label">Grade</span>
+            <span class="popup-match-score-value" id="match-grade"></span>
+          </div>
+          <div class="popup-match-score-item">
+            <span class="popup-match-score-label">Platform</span>
+            <span class="popup-match-score-value" id="match-rating"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="popup-footer">
+      <span class="popup-footer-text">SQI V1.0 · Mumbai Registry · 25 Restaurants · 5 Hotels</span>
+    </div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

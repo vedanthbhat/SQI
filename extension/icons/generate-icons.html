@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<body>
+<canvas id="c16" width="16" height="16"></canvas>
+<canvas id="c48" width="48" height="48"></canvas>
+<canvas id="c128" width="128" height="128"></canvas>
+<script>
+function drawIcon(size) {
+  const canvas = document.getElementById('c' + size);
+  const ctx = canvas.getContext('2d');
+  
+  // Background
+  ctx.fillStyle = '#0C0F0C';
+  ctx.beginPath();
+  ctx.roundRect(0, 0, size, size, size * 0.15);
+  ctx.fill();
+  
+  // Green accent border
+  ctx.strokeStyle = '#59D98B';
+  ctx.lineWidth = size * 0.04;
+  ctx.beginPath();
+  ctx.roundRect(size * 0.04, size * 0.04, size * 0.92, size * 0.92, size * 0.12);
+  ctx.stroke();
+  
+  // SQI text
+  ctx.fillStyle = '#59D98B';
+  ctx.font = `bold ${size * 0.35}px -apple-system, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('SQI', size / 2, size / 2);
+  
+  return canvas.toDataURL('image/png');
+}
+
+// Generate and display
+[16, 48, 128].forEach(size => {
+  console.log(`icon${size}: ${drawIcon(size).substring(0, 50)}...`);
+});
+</script>
+</body>
+</html>
